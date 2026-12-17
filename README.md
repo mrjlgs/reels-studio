@@ -1,54 +1,31 @@
-# Remotion video
+# Reels Studio
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Animated Instagram Reels made with code — built to be driven by Claude Code.
 
-Welcome to your Remotion project!
+- **Remotion** (React → MP4) with Remotion's official Agent Skills in `.claude/skills/`
+- **CLAUDE.md** with reel rules: 1080×1920, safe zones, hook timing, motion style
+- **Brand kit** in `src/brand.ts` — colors, fonts, handle in one place
+- **Reusable pieces** in `src/components.tsx` — kinetic words, living background, progress bar, safe-zone guide
+- **TipsReel** template — hook → numbered tips → CTA, text editable in Studio
+- **GitHub Action** that renders on every push to `main` and attaches the MP4s
 
-## Commands
+## Use it with Claude Code
+Open this repo in Claude Code (phone, web or terminal) and ask things like:
 
-**Install Dependencies**
+- "Make a 12-second reel: hook 'Stop scrolling', then 4 tips about sleep, CTA follow."
+- "New template: a quote reel with the words appearing like a typewriter over a slow zoom."
+- "Change the brand colors to navy and lime and re-render TipsReel."
 
-```console
-npm i --loglevel=error
+Claude edits the code, checks stills, renders `out/<Id>.mp4`, and sends you the file.
+
+## Locally
+```bash
+npm install
+npm run dev            # Remotion Studio preview
+npm run render -- TipsReel
+npm run render:all
 ```
 
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Fonts (Anton, Inter) are bundled under the SIL Open Font License — see `public/fonts`.
+Remotion is free for individuals and companies of up to 3 people; larger teams need a
+license: https://www.remotion.dev/docs/license

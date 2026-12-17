@@ -1,7 +1,7 @@
 {
   "name": "reels-studio",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Animated Instagram Reels with Remotion + Claude Code",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -10,9 +10,13 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "@remotion/zod-types": "4.0.550",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.550"
+    "remotion": "4.0.550",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.550",
@@ -26,7 +30,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "render": "node scripts/render.mjs",
+    "render:all": "node scripts/render.mjs --all"
   },
   "allowScripts": {
     "esbuild": false
