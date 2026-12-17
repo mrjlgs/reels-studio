@@ -55,7 +55,36 @@ export const RemotionRoot: React.FC = () => {
           backgroundSrc: "",
           reactionSrc: "",
           reactionStartSeconds: 0.8,
+          cutawayLabel: "My partner:",
+          cutawaySrc: "",
+          cutawayStartSeconds: 0,
+          cutawayDurationSeconds: 0,
           durationInSeconds: 8,
+          showSafeZones: false,
+        }}
+      />
+      {/* Remake: guilty "Me:" → happy "My partner:" cutaway → back to "Me:". */}
+      <Composition
+        id="CourtFeeMeme"
+        component={MemeReel}
+        schema={memeReelSchema}
+        calculateMetadata={calculateMemeMetadata}
+        durationInFrames={300}
+        fps={REEL.fps}
+        width={REEL.width}
+        height={REEL.height}
+        defaultProps={{
+          caption:
+            "When you know you\u2019re the weakest player in the group, but they keep inviting you because you split the court fee",
+          label: "Me:",
+          backgroundSrc: "",
+          reactionSrc: "",
+          reactionStartSeconds: 0.2,
+          cutawayLabel: "My partner:",
+          cutawaySrc: "",
+          cutawayStartSeconds: 4.2,
+          cutawayDurationSeconds: 2.6,
+          durationInSeconds: 10,
           showSafeZones: false,
         }}
       />

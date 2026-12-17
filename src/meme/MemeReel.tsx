@@ -28,6 +28,12 @@ export const memeReelSchema = z.object({
   backgroundSrc: z.string(),
   reactionSrc: z.string(),
   reactionStartSeconds: z.number().min(0),
+  // Optional second beat (e.g. "My partner:"): cuts away from the main reaction and back.
+  // Set cutawayDurationSeconds to 0 to turn it off.
+  cutawayLabel: z.string(),
+  cutawaySrc: z.string(),
+  cutawayStartSeconds: z.number().min(0),
+  cutawayDurationSeconds: z.number().min(0),
   durationInSeconds: z.number().min(3).max(60),
   showSafeZones: z.boolean(),
 });
@@ -58,10 +64,11 @@ const MemeCaption: React.FC<{ text: string }> = ({ text }) => {
     <div
       style={{
         position: "absolute",
-        top: REEL.safe.top - 40,
-        left: 50,
-        right: 50,
+        top: REEL.safe.top,
+        left: REEL.safe.left,
+        right: REEL.safe.right,
         textAlign: "center",
+        textWrap: "balance",
         fontFamily: brand.fonts.body,
         fontWeight: 800,
         fontSize: 68,
@@ -83,14 +90,19 @@ const MemeCaption: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-const MemeLabel: React.FC<{ text: string }> = ({ text }) => {
+type Box = { left: number; top: number; width: number; height: number };
+const MAIN_BOX: Box = { left: 300, top: 830, width: 610, height: 640 };
+// Cutaway sits further left with its label underneath, like a second "panel".
+const CUTAWAY_BOX: Box = { left: REEL.safe.left + 90, top: 740, width: 610, height: 600 };
+
+const MemeLabel: React.FC<{ text: string; left: number; top: number }> = ({ text, left, top }) => {
   const frame = useCurrentFrame();
   return (
     <div
       style={{
         position: "absolute",
-        left: REEL.safe.left + 40,
-        top: 1000,
+        left,
+        top,
         fontFamily: brand.fonts.body,
         fontWeight: 800,
         fontSize: 96,
@@ -106,16 +118,17 @@ const MemeLabel: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-const ReactionSlot: React.FC<{ src: string }> = ({ src }) => {
+const ReactionSlot: React.FC<{ src: string; box: Box; children: React.ReactNode }> = ({
+  src,
+  box,
+  children,
+}) => {
   const frame = useCurrentFrame();
   return (
     <div
       style={{
         position: "absolute",
-        left: 300,
-        top: 830,
-        width: 610,
-        height: 640,
+        ...box,
         overflow: "hidden",
         backgroundColor: src ? undefined : brand.colors.surface,
         boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
@@ -127,7 +140,7 @@ const ReactionSlot: React.FC<{ src: string }> = ({ src }) => {
         opacity: interpolate(frame, [0, 4], [0, 1], clamp),
       }}
     >
-      {src ? <Media src={src} /> : <ReactionFace />}
+      {src ? <Media src={src} /> : children}
     </div>
   );
 };
@@ -138,17 +151,55 @@ export const MemeReel: React.FC<Props> = ({
   backgroundSrc,
   reactionSrc,
   reactionStartSeconds,
+  cutawayLabel,
+  cutawaySrc,
+  cutawayStartSeconds,
+  cutawayDurationSeconds,
   showSafeZones,
 }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const reactionFrom = Math.round(reactionStartSeconds * fps);
+  const cutFrom = Math.round(cutawayStartSeconds * fps);
+  const cutFrames = Math.round(cutawayDurationSeconds * fps);
+  const hasCutaway = cutFrames > 0;
+  const cutEnd = cutFrom + cutFrames;
+  // Main reaction keeps playing underneath (so its timeline is continuous) and is hidden during the cutaway.
+  const mainHidden = hasCutaway && frame >= cutFrom && frame < cutEnd;
+  // Little pop when we cut back to the main reaction.
+  const backPop = hasCutaway
+    ? interpolate(frame, [cutEnd, cutEnd + 12], [0.9, 1], {
+        ...clamp,
+        easing: Easing.spring({ damping: 11 }),
+        output: "perceptual-scale",
+      })
+    : 1;
+  // Built-in face: land the grateful smile just after we're back from the cutaway.
+  const smileAt = hasCutaway ? cutEnd - reactionFrom + 8 : 88;
   return (
     <AbsoluteFill style={{ backgroundColor: brand.colors.bg }}>
       {backgroundSrc ? <Media src={backgroundSrc} /> : <AnimatedCourt />}
       <MemeCaption text={caption} />
-      <Sequence name="Reaction" from={Math.round(reactionStartSeconds * fps)} layout="none">
-        <MemeLabel text={label} />
-        <ReactionSlot src={reactionSrc} />
+      <Sequence name="Reaction" from={reactionFrom} layout="none">
+        <AbsoluteFill style={{ opacity: mainHidden ? 0 : 1, scale: backPop }}>
+          <MemeLabel text={label} left={REEL.safe.left + 40} top={1000} />
+          <ReactionSlot src={reactionSrc} box={MAIN_BOX}>
+            <ReactionFace smileAt={smileAt} />
+          </ReactionSlot>
+        </AbsoluteFill>
       </Sequence>
+      {hasCutaway ? (
+        <Sequence name="Cutaway" from={cutFrom} durationInFrames={cutFrames} layout="none">
+          <ReactionSlot src={cutawaySrc} box={CUTAWAY_BOX}>
+            <ReactionFace variant="partner" />
+          </ReactionSlot>
+          <MemeLabel
+            text={cutawayLabel}
+            left={CUTAWAY_BOX.left}
+            top={CUTAWAY_BOX.top + CUTAWAY_BOX.height + 6}
+          />
+        </Sequence>
+      ) : null}
       {showSafeZones ? <SafeZoneGuide /> : null}
     </AbsoluteFill>
   );
