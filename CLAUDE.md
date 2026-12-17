@@ -30,6 +30,12 @@ Remotion's official Agent Skills are in `.claude/skills/` — load
 4. Look at the stills yourself (safe zones, overlap, cut-off text) before calling it done.
 5. Don't commit `out/` — renders are build artifacts.
 
+## Remaking a reel someone else posted
+When the user shares a reel link, screenshot or recording to "make my own version",
+use the `remake-reel` skill in `.claude/skills/remake-reel/`. Copy the format, never the
+footage, reaction clips, audio or exact caption. The meme format
+(caption + "Me:" + reaction) lives in `src/meme/MemeReel.tsx`; user clips go in `public/media/`.
+
 ## Audio
 Instagram music is best added in the app (licensed library). Only add audio files in
 `public/audio/` if the user owns them, using `<Audio>` from `@remotion/media`.

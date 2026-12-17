@@ -22,6 +22,23 @@ export const brand = {
     accent2: "#FFD23F",
   },
   handle: "@yourhandle",
+  // Classic Instagram/TikTok meme caption: white text, black outline.
+  meme: {
+    text: "#FFFFFF",
+    stroke: "#000000",
+  },
+  // Colours for the built-in animated padel court background.
+  court: {
+    skyTop: "#6FA8E8",
+    skyBottom: "#CFE3F7",
+    floor: "#2F6FD6",
+    floorFar: "#4F8BE6",
+    lines: "#F4F8FF",
+    mesh: "#1C2433",
+    post: "#36C45A",
+    glass: "#BFD9F2",
+    shadow: "#0B2A66",
+  },
 };
 
 // Instagram Reel canvas and the areas covered by the app's UI.
