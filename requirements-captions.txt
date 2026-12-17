@@ -1,0 +1,4 @@
+# Word-level timestamps for animated captions (github.com/m-bain/whisperX).
+# Heavy: pulls in PyTorch (~2-3 GB). Install only when you need captions:
+#   python3 -m pip install -r requirements-captions.txt
+whisperx

@@ -36,6 +36,18 @@ use the `remake-reel` skill in `.claude/skills/remake-reel/`. Copy the format, n
 footage, reaction clips, audio or exact caption. The meme format
 (caption + "Me:" + reaction) lives in `src/meme/MemeReel.tsx`; user clips go in `public/media/`.
 
+## Motion-graphics skills (third-party, see `.claude/skills/THIRD_PARTY.md`)
+- `cinetic` (Remotion kit + motion library) and `cinetic-studio` (directing, pacing, edit review)
+- `motionmaxxing` (craft laws, eases measured from pro films, `look.py` / `lint.mjs` render review)
+- `reanimate` (clone an animation from a video/gif/site frame by frame and verify it)
+- Python helpers: `pip install -r requirements-motion.txt` (librosa for beats, skia, OpenCV);
+  `requirements-captions.txt` for WhisperX word timings (large download).
+
+Use them for direction, timing and review, but this file wins where they disagree:
+reels stay 1080×1920 at 30 fps in this repo's Remotion project, with colors and fonts from
+`src/brand.ts` (their defaults are 1920×1080 landscape with their own palettes/type rules).
+Use `reanimate` to copy motion and timing only; the remake rules above still apply.
+
 ## Audio
 Instagram music is best added in the app (licensed library). Only add audio files in
 `public/audio/` if the user owns them, using `<Audio>` from `@remotion/media`.

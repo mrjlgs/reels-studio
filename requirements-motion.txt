@@ -1,0 +1,9 @@
+# Python tools for the motion-graphics skills in .claude/skills/
+# Install: python3 -m pip install -r requirements-motion.txt
+# Linux needs the EGL library for skia-python:  sudo apt-get install -y libegl1
+numpy
+scipy
+opencv-python-headless   # cinetic-studio: frame analysis
+skia-python              # cinetic-studio: lettering / compositing
+uharfbuzz                # cinetic-studio: text shaping
+librosa                  # beat, tempo and onset detection for cutting to music (github.com/librosa/librosa)
